@@ -16,3 +16,8 @@ crash.log
 # Fichiers temporaires et clés de test
 *.key
 *.enc
+.env
+*.tfstate
+*.tfstate.backup
+.terraform/
+credentials
