@@ -21,3 +21,5 @@ crash.log
 *.tfstate.backup
 .terraform/
 credentials
+*.env
+credentials
