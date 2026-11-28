@@ -1,0 +1,12 @@
+[Unit]
+Description=Sauvegarde Restic 3-2-1 vers AWS S3
+After=network-online.target
+Wants=network-online.target
+OnFailure=backup-failure-alert@%n.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/restic/ccdad.env
+Environment=XDG_CACHE_HOME=/root/.cache
+ExecStart=/usr/local/bin/ccdad-backup-job.sh
+# ProtectSystem=strict est retiré car il bloque la lecture des snapshots ZFS dynamiques

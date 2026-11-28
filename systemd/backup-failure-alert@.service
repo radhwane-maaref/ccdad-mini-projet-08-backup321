@@ -1,0 +1,8 @@
+[Unit]
+Description=Notification d'échec pour le service %i
+
+[Service]
+Type=oneshot
+# %i représente le nom de l'instance qui a déclenché l'alerte
+# %H représente le hostname du serveur (utile dans un parc de plusieurs VMs)
+ExecStart=/usr/bin/curl -sf -H "Title: ALERTE SRE CCDAD" -H "Priority: urgent" -H "Tags: warning" -d "ÉCHEC CRITIQUE: Le service %i a échoué sur le serveur %H. Vérifiez les logs avec journalctl -xeu %i." https://ntfy.sh/ccdad_alert_backup_p08

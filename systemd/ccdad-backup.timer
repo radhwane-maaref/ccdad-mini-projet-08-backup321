@@ -1,0 +1,14 @@
+[Unit]
+Description=Timer quotidien pour la sauvegarde Restic 3-2-1
+
+[Timer]
+# Exécution quotidienne à 02h00 du matin
+OnCalendar=*-*-* 02:00:00
+# Persistent=true assure que si la VM était éteinte à 02h00, la tâche s'exécutera au prochain démarrage
+Persistent=true
+# Ajoute un léger délai aléatoire (jusqu'à 15 min) pour éviter d'inonder le réseau si 50 VMs font la même chose
+RandomizedDelaySec=900
+
+[Install]
+# Permet au timer d'être activé automatiquement au boot du système
+WantedBy=timers.target
