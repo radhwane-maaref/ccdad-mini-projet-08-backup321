@@ -1,12 +1,12 @@
 provider "aws" {
-  region = "us-east-1" # Or use var.aws_region
+  region = var.aws_region
 }
 
 resource "random_id" "bucket_suffix" {
   byte_length = 4
 }
 
-# We use CloudFormation to bypass the Terraform AWS Provider's blocked Object Lock read API
+# Utilisation de CloudFormation pour contourner les limitations de l'API Terraform AWS avec Object Lock
 resource "aws_cloudformation_stack" "ccdad_backup" {
   name = "ccdad-backup-stack-${random_id.bucket_suffix.hex}"
 
@@ -19,27 +19,22 @@ resource "aws_cloudformation_stack" "ccdad_backup" {
           VersioningConfiguration = {
             Status = "Enabled"
           }
+          ObjectLockEnabled = true
+          ObjectLockConfiguration = {
+            ObjectLockEnabled = "Enabled"
+            Rule = {
+              DefaultRetention = {
+                Mode = "GOVERNANCE" # Permet de vider le bucket en fin de projet via la console
+                Days = 1
+              }
+            }
+          }
           BucketEncryption = {
             ServerSideEncryptionConfiguration = [
               {
                 ServerSideEncryptionByDefault = {
                   SSEAlgorithm = "AES256"
                 }
-              }
-            ]
-          }
-          LifecycleConfiguration = {
-            Rules = [
-              {
-                Id = "archive_and_expire"
-                Status = "Enabled"
-                Transitions = [
-                  {
-                    TransitionInDays = 30
-                    StorageClass = "GLACIER"
-                  }
-                ]
-                ExpirationInDays = 90
               }
             ]
           }
